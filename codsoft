@@ -1,0 +1,36 @@
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+
+data = {
+    "Amount": [100, 5000, 200, 10000, 150, 7000, 300, 12000],
+    "Location": [1, 5, 1, 6, 2, 5, 1, 7],
+    "Label": [
+        "Legitimate",
+        "Fraud",
+        "Legitimate",
+        "Fraud",
+        "Legitimate",
+        "Fraud",
+        "Legitimate",
+        "Fraud"
+    ]
+}
+
+df = pd.DataFrame(data)
+
+X = df[["Amount", "Location"]]
+
+y = df["Label"]
+
+model = LogisticRegression()
+model.fit(X, y)
+
+amount = float(input("Enter Transaction Amount: "))
+location = int(input("Enter Location Code: "))
+
+prediction = model.predict([[amount, location]])
+
+print("Prediction:", prediction[0])
+Enter Transaction Amount: 9000
+Enter Location Code: 6
+Prediction: Fraud
